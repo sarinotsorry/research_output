@@ -21,7 +21,7 @@ h1{font-size:clamp(2.6rem,7vw,4.4rem)}
 .art{width:220px;max-width:100%;height:auto}
 [data-theme="mushroom"] .unicorn,[data-theme="unicorn"] .mushrooms{display:none}
 .rule{height:5px;background:var(--rule);border-radius:9px}
-nav{display:flex;gap:10px;margin-block:24px 32px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-block:24px 32px}
 nav a{padding:8px 22px;border:1.5px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600}
 nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -58,6 +58,11 @@ iframe{flex:1;border:0;width:100%;background:#fff}
 [data-theme="mushroom"] .btn{font-family:"Crimson Text",Georgia,serif;font-size:18px}
 [data-theme="mushroom"] h1{font-size:clamp(1.9rem,5.5vw,3.3rem)}
 [data-theme="mushroom"] .work h2{font-size:clamp(1.4rem,2.8vw,1.85rem)}
+.work .btn{margin-right:10px}
+.lab h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:10px}
+.lab h3{margin-top:28px;font-size:1.25rem}
+.lab p{max-width:65ch;color:var(--muted);white-space:pre-line}
+.lab .pub h3{margin:0}
 </style>
 <script>
 // PICK YOUR LOOK: "mushroom" or "unicorn". Adding ?theme=unicorn to the address previews the other one.
@@ -98,10 +103,15 @@ document.documentElement.dataset.theme = ["mushroom","unicorn"].includes(wanted)
   </svg>
 </header>
 <div class="rule"></div>
-<nav aria-label="Sections"><a href="#work" id="tab-work">Work</a><a href="#publications" id="tab-publications">Publications</a></nav>
+<nav aria-label="Sections"><a href="#work" id="tab-work">Work</a><a href="#publications" id="tab-publications">Publications</a><a href="#courses" id="tab-courses">Courses</a><a href="#lab" id="tab-lab">Lab</a></nav>
 <main>
   <section id="work"><div class="empty">Loading…</div></section>
   <section id="publications" hidden></section>
+  <section id="courses" hidden></section>
+  <section id="lab" class="lab" hidden>
+    <div id="lab-about"></div>
+    <div id="readings"></div>
+  </section>
 </main>
 <footer>Contact: <a href="mailto:s.lucille.blakeley@columbia.edu">s.lucille.blakeley@columbia.edu</a></footer>
 </div>
@@ -166,9 +176,43 @@ function paper(p) {
       safe(p.pdf) && el("a", {href:p.pdf, target:"_blank", rel:"noopener noreferrer", textContent:"PDF"})));
 }
 
+function course(c) {
+  const link = (url, text) => safe(url) && el("a", {className:"btn", href:url, target:"_blank", rel:"noopener noreferrer", textContent:text});
+  const img = safe(c.thumbnail) && el("img", {src:c.thumbnail, alt:"", loading:"lazy"});
+  const pic = el("div", {className:"pic"}, img);
+  pic.style.cursor = "default";
+  return el("article", {className:"work"}, pic, el("div", null,
+    el("div", {className:"kind", textContent:[c.role, c.term, c.year].filter(Boolean).join(", ")}),
+    el("h2", {textContent:c.title}),
+    c.description && el("p", {textContent:c.description}),
+    link(c.syllabus, "Syllabus"), link(c.student_work, "Student work")));
+}
+
+function reading(r) {
+  return el("article", {className:"pub"},
+    el("h3", {textContent:r.title}),
+    el("p", {textContent:[r.authors, r.year, r.date && "Discussed " + r.date].filter(Boolean).join(" · ")}),
+    safe(r.link) && el("p", null, el("a", {href:r.link, target:"_blank", rel:"noopener noreferrer", textContent:"Read it"})));
+}
+
+// LAB TAB: type your reading group's details between the quotes. Empty parts stay hidden.
+const LAB = {
+  name: "",
+  about: "",
+  meets: "",
+  join: ""
+};
+$("lab-about").append(el("h2", {textContent:LAB.name || "Research reading group"}),
+  el("p", {textContent:LAB.about || "Details coming soon."}));
+[["meets","When we meet"],["join","How to join"]].forEach(([key, heading]) => {
+  if (LAB[key]) $("lab-about").append(el("h3", {textContent:heading}), el("p", {textContent:LAB[key]}));
+});
+
+const TABS = ["work","publications","courses","lab"];
 function tab() {
-  const now = location.hash === "#publications" ? "publications" : "work";
-  ["work","publications"].forEach(id => {
+  const asked = location.hash.slice(1);
+  const now = TABS.includes(asked) ? asked : "work";
+  TABS.forEach(id => {
     $(id).hidden = id !== now;
     id === now ? $("tab-" + id).setAttribute("aria-current", "page") : $("tab-" + id).removeAttribute("aria-current");
   });
@@ -182,6 +226,12 @@ function fill(id, file, make, none) {
 }
 fill("work", "projects.csv", work, "Work coming soon.");
 fill("publications", "publications.csv", paper, "Publications coming soon.");
+fill("courses", "courses.csv", course, "Courses coming soon.");
+// The reading list only appears once readings.csv has entries
+fetch("readings.csv", {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(t => {
+  const items = t ? parseCsv(t) : [];
+  if (items.length) $("readings").replaceChildren(el("h3", {textContent:"Reading list"}), ...items.map(reading));
+}).catch(() => {});
 </script>
 </body>
 </html>
