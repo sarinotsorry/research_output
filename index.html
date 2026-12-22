@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S. Lucille Blakeley</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Crimson+Text:wght@400;600&family=Fredoka:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+[data-theme="mushroom"]{--bg:#1b1620;--card:#251f2b;--ink:#f0e8d6;--muted:#c3b8a8;--line:#4a3f52;--accent:#a9c08c;--on-accent:#1b1620;--display:"Cinzel Decorative",Georgia,serif;--rule:linear-gradient(90deg,#1b1620,#a9c08c,#c2564b,#a9c08c,#1b1620);color-scheme:dark}
+[data-theme="unicorn"]{--bg:#2a2a30;--card:#35353d;--ink:#f6f4f8;--muted:#c6c3ce;--line:#50505a;--accent:#d3bdf5;--on-accent:#26262c;--display:"Fredoka",ui-rounded,sans-serif;--rule:linear-gradient(90deg,#ffb3ba,#ffd8a8,#fff3a8,#b8f0c0,#aee0ff,#d3bdf5);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+.hero{display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:48px 28px}
+.hero>div{flex:1 1 420px;min-width:0}
+h1{font-size:clamp(2.6rem,7vw,4.4rem)}
+.role{margin:10px 0 0;color:var(--accent);font-weight:600}
+.intro{margin:14px 0 0;max-width:56ch;color:var(--muted)}
+.art{width:220px;max-width:100%;height:auto}
+[data-theme="mushroom"] .unicorn,[data-theme="unicorn"] .mushrooms{display:none}
+.rule{height:5px;background:var(--rule);border-radius:9px}
+nav{display:flex;gap:10px;margin-block:24px 32px}
+nav a{padding:8px 22px;border:1.5px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin-bottom:56px}
+.work:nth-child(even) .pic{order:2}
+.pic{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:var(--card);cursor:pointer;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+[data-theme="mushroom"] .pic{border-radius:110px 110px 14px 14px;border:6px double var(--line);padding:30px 16px 16px}
+[data-theme="unicorn"] .pic{border-radius:22px;border:5px solid transparent;padding:10px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--rule) border-box}
+.kind{color:var(--accent);font-weight:600}
+.work h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-top:4px}
+.work p{margin:10px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:1px 11px;font-size:14px}
+.btn{display:inline-block;margin-top:18px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:9px 18px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none}
+.pub{border-bottom:1px solid var(--line);padding-block:20px}
+.pub h2{font-size:1.5rem}
+.pub p{margin:6px 0 0;color:var(--muted)}
+.pub a{color:var(--accent);font-weight:600;margin-right:16px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--muted)}
+footer{margin-block:40px;color:var(--muted)}
+footer a{color:var(--accent)}
+dialog{width:min(1100px,96vw);height:90vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.bar{display:flex;gap:16px;align-items:center;padding:10px 16px}
+.bar strong{flex:1;min-width:0}
+.bar a{color:var(--accent);font-weight:600}
+.bar button{background:none;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:5px 12px;cursor:pointer}
+iframe{flex:1;border:0;width:100%;background:#fff}
+@media (max-width:720px){.work{grid-template-columns:minmax(0,1fr);gap:18px}.work:nth-child(even) .pic{order:0}.art{width:150px}}
+/* cottagecore type */
+[data-theme="mushroom"] body{font-family:"Crimson Text",Georgia,serif;font-size:19px}
+[data-theme="mushroom"] .btn{font-family:"Crimson Text",Georgia,serif;font-size:18px}
+[data-theme="mushroom"] h1{font-size:clamp(1.9rem,5.5vw,3.3rem)}
+[data-theme="mushroom"] .work h2{font-size:clamp(1.4rem,2.8vw,1.85rem)}
+</style>
+<script>
+// PICK YOUR LOOK: "mushroom" or "unicorn". Adding ?theme=unicorn to the address previews the other one.
+const THEME = "mushroom";
+const wanted = new URLSearchParams(location.search).get("theme");
+document.documentElement.dataset.theme = ["mushroom","unicorn"].includes(wanted) ? wanted : THEME;
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>S. Lucille Blakeley</h1>
+    <p class="role">Associate Research Scientist, National Center for Disaster Preparedness, Columbia University</p>
+    <p class="intro">I study climate risk, food systems and how people use climate information, with much of my work in Senegal.</p>
+  </div>
+  <svg class="art mushrooms" viewBox="0 0 220 190" aria-hidden="true">
+    <path d="M170 18a28 28 0 1 0 22 44a23 23 0 0 1-22-44z" fill="#f0e8d6"/>
+    <g fill="#e8dcc0"><path d="M70 100h30l8 72H62z"/><path d="M152 128h18l5 44h-28z"/><path d="M34 146h11l3 26H31z"/></g>
+    <path d="M20 108C24 54 62 34 86 34s62 22 66 74c-40 16-92 16-132 0z" fill="#b4483f"/>
+    <path d="M128 134c2-28 20-40 33-40s31 13 34 40c-20 9-47 9-67 0z" fill="#7d4a78"/>
+    <path d="M16 150c2-17 13-24 23-24s21 8 23 24c-14 6-32 6-46 0z" fill="#b4483f"/>
+    <g fill="#f0e8d6"><circle cx="58" cy="72" r="8"/><circle cx="94" cy="55" r="6"/><circle cx="117" cy="86" r="10"/><circle cx="80" cy="96" r="5"/><circle cx="152" cy="115" r="4"/><circle cx="172" cy="126" r="5"/><circle cx="35" cy="138" r="3"/></g>
+    <path d="M6 174q28-9 52-1t58-2t96 3" fill="none" stroke="#8fa878" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <svg class="art unicorn" viewBox="0 0 220 190" aria-hidden="true">
+    <path d="M138 62q52 10 48 62t-22 60q4-42-22-60z" fill="#d3bdf5"/>
+    <path d="M140 54q44-2 60 34q-24-14-46 2z" fill="#ffb3ba"/>
+    <path d="M160 100q34 24 24 72q-4-30-30-44z" fill="#aee0ff"/>
+    <path d="M92 52q40-18 58 18q16 34 8 112h-58q6-36-8-52q-22 12-48 8q-22-6-16-28q30-18 64-58z" fill="#e9e7ee"/>
+    <path d="M122 50l18-34l8 44z" fill="#e9e7ee"/>
+    <path d="M96 56L54 4l62 42z" fill="#ffd8a8"/>
+    <path d="M88 76l34 12" stroke="#2a2a30" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="106" cy="94" r="6" fill="#2a2a30"/>
+    <circle cx="46" cy="118" r="4" fill="#2a2a30"/>
+    <path d="M42 136q14-8 28 0" fill="none" stroke="#2a2a30" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#b8f0c0" stroke-width="5" stroke-linecap="round"><path d="M26 108L8 100"/><path d="M26 126H4"/></g>
+  </svg>
+</header>
+<div class="rule"></div>
+<nav aria-label="Sections"><a href="#work" id="tab-work">Work</a><a href="#publications" id="tab-publications">Publications</a></nav>
+<main>
+  <section id="work"><div class="empty">Loading…</div></section>
+  <section id="publications" hidden></section>
+</main>
+<footer>Contact: <a href="mailto:s.lucille.blakeley@columbia.edu">s.lucille.blakeley@columbia.edu</a></footer>
+</div>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="bar"><strong id="v-title"></strong><a id="v-new" target="_blank" rel="noopener noreferrer">Open in new tab</a><button id="v-close" type="button">Close</button></div>
+  <iframe id="v-frame" title="Selected work"></iframe>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const TYPES = [["website","Website","Explore the site"],["poster","Poster","View the poster"],["presentation","Presentation","View the slides"],["document","Document","Read the document"]];
+const safe = u => !!u && !u.startsWith("//") && (u.startsWith("https://") || !/^[a-z][a-z0-9+.-]*:/i.test(u));
+function el(tag, props, ...kids) { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(Boolean)); return n; }
+
+function parseCsv(text) {
+  const rows = [[]]; let cell = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c !== '"') cell += c; else if (text[i+1] === '"') { cell += '"'; i++; } else quoted = false; }
+    else if (c === '"' && !cell) quoted = true;
+    else if (c === ",") { rows.at(-1).push(cell); cell = ""; }
+    else if (c === "\n") { rows.at(-1).push(cell); cell = ""; rows.push([]); }
+    else cell += c;
+  }
+  rows.at(-1).push(cell);
+  const [head, ...body] = rows.filter(r => r.some(v => v.trim()));
+  return body.map(r => Object.fromEntries((head || []).map((h, i) => [h.trim().toLowerCase(), (r[i] || "").trim()])))
+    .filter(v => v.title).reverse().sort((a, b) => (b.year || "").localeCompare(a.year || "", undefined, {numeric:true}));
+}
+
+// Opens in a window on the page. Phones can't page through a PDF that way, so they get a new tab.
+function view(url, title) {
+  if (matchMedia("(max-width:720px)").matches) { window.open(url, "_blank", "noopener"); return; }
+  $("v-title").textContent = title; $("v-new").href = url; $("v-frame").src = url; $("viewer").showModal();
+}
+$("v-close").onclick = () => $("viewer").close();
+$("viewer").onclose = () => $("v-frame").src = "about:blank";
+
+function work(p) {
+  const have = TYPES.filter(t => safe(p[t[0]]));
+  const open = t => () => view(p[t[0]], p.title);
+  const img = safe(p.thumbnail) && el("img", {src:p.thumbnail, alt:"", loading:"lazy"});
+  const pic = el("button", {className:"pic", type:"button", ariaLabel:"Open " + p.title, disabled:!have.length}, img);
+  if (have.length) pic.onclick = open(have[0]);
+  const tags = (p.keywords || "").split(/[,;]/).map(s => s.trim()).filter(Boolean);
+  return el("article", {className:"work"}, pic, el("div", null,
+    el("div", {className:"kind", textContent:[have[0]?.[1], p.year].filter(Boolean).join(", ")}),
+    el("h2", {textContent:p.title}),
+    p.description && el("p", {textContent:p.description}),
+    el("ul", {className:"tags"}, ...tags.map(t => el("li", {textContent:t}))),
+    ...have.map(t => el("button", {className:"btn", type:"button", textContent:t[2], onclick:open(t)}))));
+}
+
+function paper(p) {
+  return el("article", {className:"pub"},
+    el("h2", {textContent:p.title}),
+    el("p", {textContent:[p.authors, p.journal, p.year].filter(Boolean).join(" · ")}),
+    p.summary && el("p", {textContent:p.summary}),
+    el("p", null, safe(p.link) && el("a", {href:p.link, target:"_blank", rel:"noopener noreferrer", textContent:"Read the paper"}),
+      safe(p.pdf) && el("a", {href:p.pdf, target:"_blank", rel:"noopener noreferrer", textContent:"PDF"})));
+}
+
+function tab() {
+  const now = location.hash === "#publications" ? "publications" : "work";
+  ["work","publications"].forEach(id => {
+    $(id).hidden = id !== now;
+    id === now ? $("tab-" + id).setAttribute("aria-current", "page") : $("tab-" + id).removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", tab); tab();
+
+function fill(id, file, make, none) {
+  fetch(file, {cache:"no-cache"}).then(r => { if (!r.ok) throw 0; return r.text(); })
+    .then(t => { const items = parseCsv(t); $(id).replaceChildren(...(items.length ? items.map(make) : [el("div", {className:"empty", textContent:none})])); })
+    .catch(() => $(id).replaceChildren(el("div", {className:"empty", textContent:"Couldn't load " + file + "."})));
+}
+fill("work", "projects.csv", work, "Work coming soon.");
+fill("publications", "publications.csv", paper, "Publications coming soon.");
+</script>
+</body>
+</html>
