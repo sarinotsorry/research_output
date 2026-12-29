@@ -62,7 +62,11 @@ iframe{flex:1;border:0;width:100%;background:#fff}
 .lab h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:10px}
 .lab h3{margin-top:28px;font-size:1.25rem}
 .lab p{max-width:65ch;color:var(--muted);white-space:pre-line}
-.lab .pub h3{margin:0}
+.lab .pub h3{margin:0;font-family:inherit;font-size:1.1rem}
+.lab .pub a{overflow-wrap:anywhere}
+.lab details{border-bottom:1px solid var(--line);padding-block:12px}
+.lab summary{cursor:pointer;font-family:var(--display);font-size:1.15rem}
+.lab details .pub:last-child{border-bottom:0}
 .cv iframe{display:block;width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;margin-top:20px}
 .cv .btn{margin:0 10px 0 0}
 @media (max-width:720px){.cv iframe{display:none}}
@@ -92,7 +96,6 @@ document.documentElement.dataset.theme = ["mushroom","unicorn"].includes(wanted)
   <section id="courses" hidden></section>
   <section id="lab" class="lab" hidden>
     <div id="lab-about"></div>
-    <div id="readings"></div>
   </section>
   <section id="cv" class="cv" hidden><div class="empty">CV coming soon.</div></section>
 </main>
@@ -110,7 +113,7 @@ const TYPES = [["website","Website","Explore the site"],["poster","Poster","View
 const safe = u => !!u && !u.startsWith("//") && (u.startsWith("https://") || !/^[a-z][a-z0-9+.-]*:/i.test(u));
 function el(tag, props, ...kids) { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(Boolean)); return n; }
 
-function parseCsv(text) {
+function parseRows(text) {
   const rows = [[]]; let cell = "", quoted = false;
   text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   for (let i = 0; i < text.length; i++) {
@@ -124,7 +127,11 @@ function parseCsv(text) {
   rows.at(-1).push(cell);
   const [head, ...body] = rows.filter(r => r.some(v => v.trim()));
   return body.map(r => Object.fromEntries((head || []).map((h, i) => [h.trim().toLowerCase(), (r[i] || "").trim()])))
-    .filter(v => v.title).reverse().sort((a, b) => (b.year || "").localeCompare(a.year || "", undefined, {numeric:true}));
+    .filter(v => v.title);
+}
+// Projects, publications and courses show newest first
+function parseCsv(text) {
+  return parseRows(text).reverse().sort((a, b) => (b.year || "").localeCompare(a.year || "", undefined, {numeric:true}));
 }
 
 // Opens in a window on the page. Phones can't page through a PDF that way, so they get a new tab.
@@ -174,8 +181,25 @@ function course(c) {
 function reading(r) {
   return el("article", {className:"pub"},
     el("h3", {textContent:r.title}),
-    el("p", {textContent:[r.authors, r.year, r.date && "Discussed " + r.date].filter(Boolean).join(" · ")}),
-    safe(r.link) && el("p", null, el("a", {href:r.link, target:"_blank", rel:"noopener noreferrer", textContent:"Read it"})));
+    el("p", {textContent:[r.author || r.authors, r.year].filter(Boolean).join(" · ")}),
+    safe(r.link) && el("p", null, el("a", {href:r.link, target:"_blank", rel:"noopener noreferrer", textContent:r.link})));
+}
+
+// One list per semester, newest first. Articles stay in the order they appear in readings.csv.
+function showReadings(rows) {
+  const season = {winter:0, spring:1, summer:2, fall:3, autumn:3};
+  const groups = new Map();
+  rows.forEach(r => {
+    const name = [r.semester, r.semester_year].filter(Boolean).join(" ");
+    if (!name) return;
+    const key = name.toLowerCase();
+    if (!groups.has(key)) groups.set(key, {name, order:(Number(r.semester_year) || 0) * 10 + (season[(r.semester || "").toLowerCase()] || 0), items:[]});
+    groups.get(key).items.push(r);
+  });
+  if (!groups.size) return;
+  const lists = [...groups.values()].sort((a, b) => b.order - a.order)
+    .map((g, i) => el("details", {open:i === 0}, el("summary", {textContent:g.name}), ...g.items.map(reading)));
+  $("readings").replaceChildren(el("h3", {textContent:"Readings from prior semesters"}), ...lists);
 }
 
 // LAB TAB: type your reading group's details between the quotes. Empty parts stay hidden.
@@ -185,7 +209,8 @@ const LAB = {
   join: ""
 };
 $("lab-about").append(el("h2", {textContent:LAB.name || "Research reading group"}),
-  el("div", {id:"lab-text"}, el("p", {textContent:"Details coming soon."})));
+  el("div", {id:"lab-text"}, el("p", {textContent:"Details coming soon."})),
+  el("div", {id:"readings"}));
 // The long description lives in lab.txt. A blank line starts a new paragraph.
 fetch("lab.txt", {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(t => {
   const paragraphs = t.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
@@ -224,11 +249,8 @@ function fill(id, file, make, none) {
 fill("work", "projects.csv", work, "Work coming soon.");
 fill("publications", "publications.csv", paper, "Publications coming soon.");
 fill("courses", "courses.csv", course, "Courses coming soon.");
-// The reading list only appears once readings.csv has entries
-fetch("readings.csv", {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(t => {
-  const items = t ? parseCsv(t) : [];
-  if (items.length) $("readings").replaceChildren(el("h3", {textContent:"Reading list"}), ...items.map(reading));
-}).catch(() => {});
+// The lists only appear once readings.csv has entries
+fetch("readings.csv", {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(t => { if (t) showReadings(parseRows(t)); }).catch(() => {});
 </script>
 </body>
 </html>
