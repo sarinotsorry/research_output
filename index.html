@@ -64,9 +64,9 @@ iframe{flex:1;border:0;width:100%;background:#fff}
 .lab p{max-width:65ch;color:var(--muted);white-space:pre-line}
 .lab .pub h3{margin:0;font-family:inherit;font-size:1.1rem}
 .lab .pub a{overflow-wrap:anywhere}
-.lab details{border-bottom:1px solid var(--line);padding-block:12px}
-.lab summary{cursor:pointer;font-family:var(--display);font-size:1.15rem}
-.lab details .pub:last-child{border-bottom:0}
+.lab label{display:block;font-weight:600;margin:12px 0 4px}
+.lab select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;max-width:100%}
+.lab .pub:last-child{border-bottom:0}
 .cv iframe{display:block;width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;margin-top:20px}
 .cv .btn{margin:0 10px 0 0}
 @media (max-width:720px){.cv iframe{display:none}}
@@ -89,7 +89,7 @@ document.documentElement.dataset.theme = ["mushroom","unicorn"].includes(wanted)
 <img class="art mushrooms" src="files/header.png" alt="">
 </header>
 <div class="rule"></div>
-<nav aria-label="Sections"><a href="#work" id="tab-work">Work</a><a href="#publications" id="tab-publications">Publications</a><a href="#courses" id="tab-courses">Courses</a><a href="#lab" id="tab-lab">Lab</a><a href="#cv" id="tab-cv">CV</a></nav>
+<nav aria-label="Sections"><a href="#work" id="tab-work">Work</a><a href="#publications" id="tab-publications">Publications</a><a href="#courses" id="tab-courses">Courses</a><a href="#lab" id="tab-lab">Research reading group</a><a href="#cv" id="tab-cv">CV</a></nav>
 <main>
   <section id="work"><div class="empty">Loading…</div></section>
   <section id="publications" hidden></section>
@@ -185,7 +185,7 @@ function reading(r) {
     safe(r.link) && el("p", null, el("a", {href:r.link, target:"_blank", rel:"noopener noreferrer", textContent:r.link})));
 }
 
-// One list per semester, newest first. Articles stay in the order they appear in readings.csv.
+// A dropdown of semesters, newest first. Articles stay in the order they appear in readings.csv.
 function showReadings(rows) {
   const season = {winter:0, spring:1, summer:2, fall:3, autumn:3};
   const groups = new Map();
@@ -197,9 +197,14 @@ function showReadings(rows) {
     groups.get(key).items.push(r);
   });
   if (!groups.size) return;
-  const lists = [...groups.values()].sort((a, b) => b.order - a.order)
-    .map((g, i) => el("details", {open:i === 0}, el("summary", {textContent:g.name}), ...g.items.map(reading)));
-  $("readings").replaceChildren(el("h3", {textContent:"Readings from prior semesters"}), ...lists);
+  const sorted = [...groups.values()].sort((a, b) => b.order - a.order);
+  const list = el("div");
+  const pick = el("select", {id:"semester"}, ...sorted.map((g, i) => el("option", {value:i, textContent:g.name})));
+  const show = () => list.replaceChildren(...sorted[pick.value].items.map(reading));
+  pick.onchange = show;
+  show();
+  $("readings").replaceChildren(el("h3", {textContent:"Readings from prior semesters"}),
+    el("label", {htmlFor:"semester", textContent:"Semester"}), pick, list);
 }
 
 // LAB TAB: type your reading group's details between the quotes. Empty parts stay hidden.
